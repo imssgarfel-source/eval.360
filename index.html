@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expediente de Evaluación 360°</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+  :root{
+    --paper:#F3F6F6; --paper-2:#E8EEF0; --ink:#12242A; --ink-soft:#516670; --line:#D3E0E3;
+    --teal:#0E8C82; --teal-dark:#0A5C57; --amber:#E08A2E; --rose:#DB4C46;
+    --md:#2E6FE0; --md-bg:#E8F0FE; --en:#8B5CF6; --en-bg:#F1EBFE;
+    --pt:#F0703A; --pt-bg:#FEEDE4; --fm:#C6941C; --fm-bg:#FBF1DA;
+    --eq:#16A374; --eq-bg:#E2F6EE;
+    --exp:#1C6FEB; --exp-bg:#E8F0FE;
+    --art:#0FA07E; --art-bg:#E0F6EE;
+    --white:#FFFFFF; --radius:10px; --shadow:0 1px 2px rgba(18,36,42,.06), 0 6px 20px rgba(18,36,42,.06);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-size:15px;line-height:1.5;}
+  h1,h2,h3{font-family:'Source Serif 4',serif;font-weight:600;margin:0;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  button{font-family:inherit;cursor:pointer;}
+
+  .shell{max-width:1080px;margin:0 auto;padding:0 16px 80px;}
+  .masthead{background:linear-gradient(135deg,#0A5C57,#0E8C82 60%,#16A374);color:#fff;border-radius:0 0 20px 20px;padding:26px 24px 22px;margin:0 -16px 18px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  .masthead-left .kicker{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#BFF3E8;margin-bottom:6px;}
+  .masthead-left h1{font-size:27px;letter-spacing:-.01em;color:#fff;}
+  .masthead-right{text-align:right;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#D8F3EC;}
+
+  .strip{display:flex;gap:0;margin:16px 0 20px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--white);flex-wrap:wrap;}
+  .strip .cell{flex:1;min-width:100px;padding:10px 12px;border-right:1px solid var(--line);}
+  .strip .cell:last-child{border-right:none;}
+  .strip .cell .num{font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:600;color:var(--teal-dark);}
+  .strip .cell .lbl{font-size:10px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-top:2px;}
+
+  .tabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+  .tab{position:relative;padding:9px 14px 11px;background:var(--paper-2);border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+  .tab .idx{font-family:'IBM Plex Mono',monospace;font-size:10px;opacity:.65;margin-right:5px;}
+  .tab.active{background:var(--white);color:var(--ink);box-shadow:0 -2px 0 var(--teal) inset;}
+  .tab-btn{border:none;background:transparent;}
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:20px;box-shadow:var(--shadow);}
+
+  label.field{display:block;margin-bottom:14px;}
+  label.field .lname{display:block;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:6px;}
+  input[type=text], textarea, select{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--paper);
+    font-family:inherit;font-size:14px;color:var(--ink);
+  }
+  textarea{resize:vertical;min-height:64px;}
+  input:focus, textarea:focus, select:focus, button:focus-visible{outline:2px solid var(--teal);outline-offset:1px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+
+  .toggle-row{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:13px;}
+  .toggle-row input{width:auto;}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:7px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;}
+  .btn:hover{background:var(--teal-dark);border-color:var(--teal-dark);}
+  .btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .btn.danger{background:transparent;color:var(--rose);border:1px solid var(--rose);}
+  .btn.danger:hover{background:var(--rose);color:#fff;}
+  .btn:disabled{opacity:.5;cursor:not-allowed;}
+
+  .team-list{display:grid;gap:12px;margin-top:20px;}
+  .team-card{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--paper-2);}
+  .team-card h3{font-size:15.5px;}
+  .team-card .case{font-size:12px;color:var(--ink-soft);margin-top:3px;max-width:520px;}
+  .role-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+  .role-tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:3px 8px;border-radius:20px;}
+  .role-tag.md{background:var(--md-bg);color:var(--md);} .role-tag.en{background:var(--en-bg);color:var(--en);}
+  .role-tag.pt{background:var(--pt-bg);color:var(--pt);} .role-tag.fm{background:var(--fm-bg);color:var(--fm);}
+  .role-tag.eq{background:var(--eq-bg);color:var(--eq);} .role-tag.exp{background:var(--exp-bg);color:var(--exp);}
+  .role-tag.art{background:var(--art-bg);color:var(--art);}
+
+  .type-picker{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+  .type-opt{padding:9px 14px;border:1.5px solid var(--line);border-radius:20px;background:var(--paper);font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+  .type-opt.selected{border-color:var(--ink);background:var(--ink);color:#fff;}
+  .type-opt.locked{opacity:.45;}
+
+  .role-picker{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+  .role-opt{flex:1;min-width:130px;padding:12px;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);text-align:left;}
+  .role-opt.selected.md{border-color:var(--md);background:var(--md-bg);}
+  .role-opt.selected.en{border-color:var(--en);background:var(--en-bg);}
+  .role-opt.selected.pt{border-color:var(--pt);background:var(--pt-bg);}
+  .role-opt.selected.fm{border-color:var(--fm);background:var(--fm-bg);}
+  .role-opt.selected.eq{border-color:var(--eq);background:var(--eq-bg);}
+  .role-opt .rname{font-weight:600;font-size:13px;}
+  .role-opt .rwho{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+
+  .criterion{border-top:1px solid var(--line);padding:18px 0;}
+  .criterion:first-child{border-top:none;}
+  .criterion .chead{display:flex;align-items:baseline;gap:8px;margin-bottom:4px;flex-wrap:wrap;}
+  .criterion .cnum{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--teal-dark);}
+  .criterion .ctitle{font-weight:600;font-size:14px;}
+  .levels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .level-btn{border:1px solid var(--line);border-radius:8px;padding:10px 10px 12px;text-align:left;background:var(--paper);}
+  .level-btn .lpts{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--ink-soft);}
+  .level-btn .ldesc{font-size:11.5px;line-height:1.35;margin-top:4px;color:var(--ink);}
+  .level-btn.selected.p4{border-color:#2E7D5B;border-width:2px;box-shadow:0 0 0 1px #2E7D5B inset;}
+  .level-btn.selected.p3{border-color:var(--teal);border-width:2px;box-shadow:0 0 0 1px var(--teal) inset;}
+  .level-btn.selected.p2{border-color:var(--amber);border-width:2px;box-shadow:0 0 0 1px var(--amber) inset;}
+  .level-btn.selected.p1{border-color:var(--rose);border-width:2px;box-shadow:0 0 0 1px var(--rose) inset;}
+
+  .foot-bar{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap;gap:12px;}
+  .subtotal{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);}
+  .subtotal b{color:var(--ink);font-size:15px;}
+
+  .result-card{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;}
+  .result-top{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer;background:var(--white);}
+  .result-top:hover{background:var(--paper-2);}
+  .grade-pill{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:12.5px;padding:5px 12px;border-radius:20px;min-width:60px;text-align:center;}
+  .grade-A{background:#E4F3EA;color:#1E7A46;} .grade-B{background:#EAF0F7;color:var(--md);}
+  .grade-C{background:#FBF1DE;color:var(--amber);} .grade-D{background:#FAE7E4;color:var(--rose);}
+  .grade-sin{background:var(--paper-2);color:var(--ink-soft);}
+  .bars{display:flex;gap:12px;padding:0 16px 16px;flex-wrap:wrap;}
+  .bar-block{flex:1;min-width:120px;}
+  .bar-block .blabel{font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-soft);margin-bottom:4px;display:flex;justify-content:space-between;}
+  .bar-track{height:6px;border-radius:6px;background:var(--paper-2);overflow:hidden;}
+  .bar-fill{height:100%;border-radius:6px;}
+  .obs-panel{border-top:1px solid var(--line);background:var(--paper-2);padding:14px 16px;display:none;}
+  .obs-panel.open{display:block;}
+  .student-row{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .empty{text-align:center;padding:44px 16px;color:var(--ink-soft);}
+  .empty h3{color:var(--ink);margin-bottom:8px;}
+
+  .banner{background:#FBF1DE;border:1px solid #E8D19E;color:#7A5416;border-radius:9px;padding:10px 14px;font-size:12px;margin-bottom:16px;}
+  .banner.err{background:#FAE7E4;border-color:#E9B7AF;color:#8A2E22;}
+  .teacher-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px dashed var(--line);border-radius:9px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;background:var(--paper);}
+  .teacher-toggle.active{border-style:solid;border-color:var(--teal);background:var(--eq-bg);}
+  .badge-docente{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--teal);color:#fff;}
+  .badge-anon{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:3px 9px;border-radius:20px;background:var(--paper-2);color:var(--ink-soft);}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 20px;border-radius:8px;font-size:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:50;max-width:90vw;text-align:center;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(-6px);}
+  .spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:spin .7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .comp-card{border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;}
+  .comp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .comp-head .cname{font-weight:600;font-size:14px;}
+  .comp-head .cval{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;}
+  .subline{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);padding:4px 0;border-top:1px dashed var(--line);}
+  .subline:first-of-type{border-top:none;}
+  .persona-picker{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+  .persona-opt{flex:1;min-width:160px;padding:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);text-align:left;}
+  .persona-opt .pname{font-weight:600;font-size:14px;}
+  .persona-opt .pdesc{font-size:11.5px;color:var(--ink-soft);margin-top:3px;}
+  .persona-opt.selected{border-color:var(--teal);background:var(--eq-bg);box-shadow:0 0 0 1px var(--teal) inset;}
+  .chip-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px;}
+  .chip{font-size:11.5px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);}
+  .chip:hover{border-color:var(--teal);color:var(--teal-dark);background:var(--eq-bg);}
+  .incomplete-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;background:#FCEFDD;color:var(--amber);}
+  .complete-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--eq-bg);color:var(--eq);}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="masthead">
+    <div class="masthead-left">
+      <div class="kicker">Evaluación 360° · Salud</div>
+      <h1>Expediente de Evaluación</h1>
+    </div>
+    <div class="masthead-right"><div id="dateStamp"></div><div>Exposición 50% · Juego de Roles 40% · Artículo 10%</div></div>
+  </div>
+
+  <div id="configBanner"></div>
+  <div class="strip" id="statsStrip"></div>
+
+  <div class="tabs">
+    <button class="tab-btn tab" data-tab="equipos"><span class="idx">01</span>Equipos</button>
+    <button class="tab-btn tab" data-tab="evaluar"><span class="idx">02</span>Evaluar</button>
+    <button class="tab-btn tab" data-tab="resultados"><span class="idx">03</span>Resultados</button>
+    <button class="tab-btn tab" data-tab="mical"><span class="idx">04</span>Mi Calificación</button>
+  </div>
+  <div class="panel" id="panel"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ CONFIGURA AQUÍ LA URL DE TU APPS SCRIPT ============ */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzHFVGFPPMZVz4TFN4E9Pk2ZlLw2csgz3bmunm_NVm09mIhg2O3aNmcIfrNNfqVTsCoMg/exec";
+/* ==================================================================== */
+
+/* ============ CONTRASEÑA DE DOCENTE (cámbiala por la tuya) ========== */
+const TEACHER_PASSWORD = "clinica2026";
+/* ==================================================================== */
+
+/* ---------------------------- RÚBRICAS ---------------------------- */
+
+const CRIT_MD = [
+ {t:"Ética y Humanización", d:[
+   "Se presenta con empatía, respeto impecable y protege la privacidad/dignidad del paciente.",
+   "Trato respetuoso y profesional, con omisiones menores en calidez o confort.",
+   "Actitud distante o apresurada; empatía inconsistente.",
+   "Indiferente o irrespetuoso; ignora la privacidad o ética básica."]},
+ {t:"Comunicación y Educación", d:[
+   "Escucha activa; explica en lenguaje sencillo y verifica la comprensión del paciente.",
+   "Explica bien el cuadro, aunque usa algún tecnicismo sin aclarar.",
+   "Uso excesivo de lenguaje técnico; no verifica si el paciente entendió.",
+   "Interrumpe, no explica el cuadro o usa jerga incomprensible."]},
+ {t:"Razonamiento Clínico", d:[
+   "Correlaciona con fluidez: síntomas con anatomía y fisiopatología.",
+   "Relaciona bien la clínica con la base teórica, con imprecisiones menores.",
+   "Dificultad para integrar la clínica con las bases anatómicas/fisiológicas.",
+   "Incapaz de vincular la clínica con la teoría; vacíos graves."]},
+ {t:"Terminología Técnica", d:[
+   "Uso exacto y riguroso de términos médicos al fundamentar ante el docente.",
+   "Términos adecuados en su mayoría, con errores menores de precisión.",
+   "Mezcla lenguaje coloquial con técnico en la discusión médica.",
+   "Desconoce o aplica erróneamente los términos médicos básicos."]},
+ {t:"Diagnóstico y Pruebas", d:[
+   "Anamnesis lógica; solicita e interpreta estudios correctos; da diagnóstico y diferenciales.",
+   "Anamnesis ordenada y diagnóstico correcto; omite diferenciales secundarios.",
+   "Anamnesis desorganizada; solicita pruebas innecesarias o interpreta con duda.",
+   "Anamnesis caótica; no sabe interpretar pruebas ni llega al diagnóstico."]},
+ {t:"Plan Terapéutico", d:[
+   "Plan integral (médico/preventivo) seguro, sustentado y responde con lógica a complicaciones.",
+   "Tratamiento correcto y seguro; pequeñas dudas en dosis o medidas generales.",
+   "Tratamiento incompleto o vacilaciones al justificar fármacos.",
+   "Propone manejos peligrosos o contraindicados; incapacidad de decisión."]},
+];
+
+const CRIT_PT = [
+ {t:"Dramatización", d:[
+   "Recrea dolor, lenguaje corporal y emociones con alto realismo.",
+   "Actuación convincente, con leve rigidez o sobreactuación.",
+   "Dramatización plana o poco expresiva; incoherencia leve.",
+   "Sin compromiso con el rol; actitud risueña, apática o irreal."]},
+ {t:"Historia Clínica", d:[
+   "Aporta datos y antecedentes fluidos sin usar terminología médica.",
+   "Aporta la historia correctamente; se le escapa algún término técnico.",
+   "Contradicciones o lagunas en la cronología de sus síntomas.",
+   "Desconoce los datos de su personaje o da información incompatible."]},
+ {t:"Semiología Lego", d:[
+   "Describe sus síntomas con precisión cotidiana (sitio, tipo de dolor, intensidad).",
+   "Describe bien sus síntomas; requiere mínima guía del médico.",
+   "Descripción vaga o imprecisa de los síntomas.",
+   "Incapaz de describir sus síntomas o da datos contradictorios."]},
+ {t:"Respuesta Dinámica", d:[
+   "Modula su actitud/cooperación según la empatía que recibe del médico.",
+   "Interacción receptiva y fluida durante toda la consulta.",
+   "Actitud rígida; no reacciona al trato empático o distante del médico.",
+   "Rompe el guion; actitud destructiva o no cooperativa sin razón."]},
+];
+
+const CRIT_FM = [
+ {t:"Rol y Contexto", d:[
+   "Encarna el parentesco con realismo y aporta contexto sociofamiliar relevante.",
+   "Rol creíble; aporta datos de la dinámica familiar al solicitarse.",
+   "Participación pasiva; aporta poco contexto socioafectivo.",
+   "Desalineado de su rol; actúa con desinterés o interrumpe sin valor."]},
+ {t:"Datos Complementarios", d:[
+   "Interviene a tiempo para dar datos que el paciente olvida o ignora.",
+   "Aporta datos útiles cuando el médico indaga o el paciente olvida.",
+   "Aporta datos desordenados o poco relevantes.",
+   "No aporta datos o da información contradictoria."]},
+ {t:"Interacción", d:[
+   "Expresa dudas/temores realistas respetando el flujo de la consulta.",
+   "Diálogo constructivo con el médico y apoyo al paciente.",
+   "Interrumpe constantemente o se muestra indiferente.",
+   "Postura hostil injustificada que bloquea la simulación."]},
+ {t:"Lenguaje Lego", d:[
+   "Vocabulario 100% cotidiano acorde a su personaje en todo momento.",
+   "Vocabulario lego casi siempre; se corrige si usa un tecnicismo.",
+   "Recurre con frecuencia a terminología médica o teórica.",
+   "Habla como médico/evaluador en lugar de familiar."]},
+];
+
+const CRIT_EQ = [
+ {t:"Coordinación y Comunicación Interna", d:[
+   "El equipo se coordina con fluidez; los roles se apoyan entre sí sin pisarse ni dejar silencios muertos.",
+   "Coordinación adecuada, con alguna duda o titubeo puntual entre roles.",
+   "Coordinación irregular; hay momentos de desorden o de roles actuando de forma aislada.",
+   "Sin coordinación visible; cada rol actúa por su cuenta, ajeno a los demás."]},
+ {t:"Apoyo Mutuo entre Roles", d:[
+   "Los integrantes se ceden el turno, se complementan y corrigen el rumbo del caso en equipo.",
+   "Hay apoyo entre roles la mayor parte del tiempo, con alguna oportunidad perdida.",
+   "El apoyo es esporádico; algunos roles quedan sin intervenir cuando debieran.",
+   "No hay apoyo entre roles; se ignoran entre sí o se contradicen."]},
+ {t:"Cumplimiento del Guion y Tiempos", d:[
+   "El caso se desarrolla completo, en el tiempo asignado y con una estructura clara de inicio a cierre.",
+   "Se cubre el caso casi por completo, con leves desajustes de tiempo o de orden.",
+   "El caso queda incompleto o se extiende demasiado, afectando el desarrollo.",
+   "El equipo no logra desarrollar el caso de forma reconocible dentro del tiempo dado."]},
+ {t:"Cohesión y Dinámica Grupal", d:[
+   "Se percibe un equipo preparado en conjunto; la simulación fluye como una sola escena creíble.",
+   "Buena cohesión grupal, con algún desajuste menor de ritmo o de tono entre integrantes.",
+   "Cohesión débil; se nota que el equipo no ensayó la dinámica en conjunto.",
+   "Sin cohesión; la simulación se siente como actuaciones individuales desconectadas."]},
+];
+
+const CRIT_EXPO_DOCENTE = [
+ {t:"Dominio Teórico Integrado", d:[
+   "Explica con profundidad y precisión impecable el tema; articula anatomía, fisiología, fisiopatología y farmacología con fluidez.",
+   "Domina el tema y sus componentes principales, con imprecisiones menores que no afectan la comprensión global.",
+   "Dominio superficial o memorístico; dificulta integrar fisiopatología con farmacología.",
+   "Vacíos teóricos graves o errores conceptuales severos durante la exposición."]},
+ {t:"Vinculación con el Cuidado de Enfermería", d:[
+   "Identifica y fundamenta con claridad las intervenciones de enfermería según el cuadro clínico.",
+   "Menciona los cuidados principales y la administración de medicamentos, con pequeñas omisiones.",
+   "Menciona intervenciones muy generales o desvinculadas de la fisiopatología específica.",
+   "Omite la aplicación práctica o propone procedimientos que ponen en riesgo al paciente."]},
+ {t:"Razonamiento Clínico y Priorización", d:[
+   "Demuestra juicio clínico para priorizar necesidades del paciente, justificando con base en riesgo vital.",
+   "Prioriza adecuadamente, aunque le cuesta justificar el orden ante preguntas del docente.",
+   "Lista cuidados sin un orden lógico de prioridad clínica.",
+   "Incapaz de identificar las prioridades de atención ante el cuadro expuesto."]},
+];
+
+const CRIT_EXPO_PLENO = [
+ {t:"Comunicación Asertiva", d:[
+   "Tono firme, fluido y claro; capta el interés del grupo y explica conceptos complejos con didáctica.",
+   "Exposición clara y ordenada, con pequeñas pausas o momentos de lectura de apoyo.",
+   "Comunicación dubitativa, volumen bajo o acelerado; genera confusión en la audiencia.",
+   "Inaudible, desorganizado o incomprensible."]},
+ {t:"Material Visual y Dinamismo", d:[
+   "Apoyos visuales limpios, esquemas claros e imágenes de alta calidad; ritmo ágil.",
+   "Diapositivas ordenadas; ligera sobrecarga de texto en 1-2 láminas.",
+   "Diapositivas cargadas de texto o imágenes poco claras; excede el tiempo asignado.",
+   "Presentación saturada, ilegible o desorganizada."]},
+];
+
+const CRIT_ARTICULO = [
+ {t:"Vigencia y Relevancia de la Evidencia", d:[
+   "Artículo de revista arbitrada/indexada, de los últimos 5 años, ligado directamente al tema.",
+   "Artículo pertinente y reciente, pero de fuente de menor impacto o relación indirecta.",
+   "El artículo excede los 5 años o su relación con el tema es débil.",
+   "No presenta artículo o usa fuentes no académicas."]},
+ {t:"Análisis Crítico y Transferencia a la Práctica", d:[
+   "Explica objetivo, metodología y hallazgos, y cómo la evidencia mejora la práctica actual.",
+   "Resume adecuadamente los resultados, pero le cuesta conectar con la práctica clínica.",
+   "Se limita a leer la conclusión o el resumen sin demostrar comprensión.",
+   "Incapaz de explicar el contenido o la utilidad del artículo."]},
+];
+
+const CRIT_COEVAL = [
+ {t:"Asistencia y Puntualidad", d:[
+   "Siempre asistió puntual a las reuniones de planeación y ensayo del equipo.",
+   "Casi siempre asistió; alguna falta o retraso justificado.",
+   "Asistió de forma irregular a las reuniones del equipo.",
+   "Prácticamente no asistió a las reuniones de planeación."]},
+ {t:"Cumplimiento de Entregables", d:[
+   "Siempre entregó su parte asignada a tiempo y completa.",
+   "Casi siempre entregó a tiempo, con algún retraso menor.",
+   "Entregó con retrasos frecuentes o de forma incompleta.",
+   "No entregó su parte o lo hizo fuera de todo plazo útil."]},
+ {t:"Calidad del Aporte", d:[
+   "Su aporte fue de alta calidad, casi sin necesidad de corrección.",
+   "Buen aporte, con correcciones menores necesarias.",
+   "Aporte de calidad irregular, requirió corrección considerable.",
+   "Aporte de baja calidad o prácticamente inexistente."]},
+ {t:"Actitud y Disposición", d:[
+   "Mostró iniciativa constante y apoyó activamente en todo momento, sin estar a la expectativa.",
+   "Buena disposición, con apoyo activo la mayor parte del tiempo.",
+   "Disposición pasiva; esperaba a que otros tomaran la iniciativa.",
+   "Actitud indiferente o evasiva ante las responsabilidades del equipo."]},
+];
+
+const ROLES = {
+  md: {key:'md', label:'Médico', crit:CRIT_MD, color:'md', field:'medico_nombre'},
+  en: {key:'en', label:'Enfermera', crit:CRIT_MD, color:'en', field:'enfermera_nombre'},
+  pt: {key:'pt', label:'Paciente Simulado', crit:CRIT_PT, color:'pt', field:'paciente_nombre'},
+  fm: {key:'fm', label:'Familiar del Paciente', crit:CRIT_FM, color:'fm', field:'familiar_nombre'},
+  eq: {key:'eq', label:'Trabajo en Equipo', crit:CRIT_EQ, color:'eq', field:null},
+};
+const ALL_ROLE_KEYS = ['md','en','pt','fm'];      // roles individuales (ligados a un integrante)
+const TEAM_ROLE_KEY = 'eq';                        // evaluación colectiva del equipo (JdR)
+
+const EVAL_TYPES = [
+  {key:'jdr',          label:'Juego de Roles',        who:'Docente / Auditorio', teacherOnly:false},
+  {key:'expo_pleno',    label:'Exposición (Pleno)',    who:'Auditorio',           teacherOnly:false},
+  {key:'coeval',        label:'Coevaluación de equipo',who:'Equipo que expone',   teacherOnly:false},
+  {key:'autoeval',      label:'Autoevaluación',        who:'Equipo que expone',   teacherOnly:false},
+  {key:'expo_docente',  label:'Exposición (Docente)',  who:'Docente',             teacherOnly:true},
+  {key:'articulo',      label:'Artículo Científico',   who:'Docente',             teacherOnly:true},
+];
+
+function nivelDe(nota){
+  if(nota>=9) return {n:'A',cual:'Sobresaliente / Dominio Autónomo',dict:'Aprobado con Excelencia',cls:'grade-A'};
+  if(nota>=7.5) return {n:'B',cual:'Satisfactorio / Dominio Competente',dict:'Aprobado',cls:'grade-B'};
+  if(nota>=6.0) return {n:'C',cual:'En Desarrollo / Dominio Básico',dict:'Aprobado con Observaciones',cls:'grade-C'};
+  return {n:'D',cual:'Insuficiente / Dominio Requerido',dict:'No Logrado / No Aprobado',cls:'grade-D'};
+}
+
+/* ---------------------------- ESTADO ---------------------------- */
+let TEAMS = [], EVALS = [], EXPO_DOCENTE = [], EXPO_PLENO = [], ARTICULO = [], COEVAL = [], AUTOEVAL = [];
+let currentTab = 'equipos';
+let evalState = { evalType:'jdr', teamId:null, role:null, rateeSlot:null, selfSlot:null, scores:{}, obs:'', asDocente:false, personaTipo:null };
+let micalState = { teamId:null, slot:null };
+let openResult = null;
+
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 2400);
+}
+
+/* ---------------------------- API ---------------------------- */
+async function apiGetAll(){
+  const res = await fetch(SCRIPT_URL + '?action=getAll');
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  if(data.error) throw new Error(data.error);
+  return data;
+}
+async function apiPost(payload){
+  const res = await fetch(SCRIPT_URL, {
+    method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)
+  });
+  if(!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  if(data.error) throw new Error(data.error);
+  return data;
+}
+async function loadAll(){
+  const data = await apiGetAll();
+  TEAMS = (data.teams||[]).sort((a,b)=>a.created-b.created);
+  EVALS = data.evals||[];
+  EXPO_DOCENTE = data.expoDocente||[];
+  EXPO_PLENO = data.expoPleno||[];
+  ARTICULO = data.articulo||[];
+  COEVAL = data.coeval||[];
+  AUTOEVAL = data.autoeval||[];
+}
+
+/* ---------------------------- CÁLCULOS ---------------------------- */
+function activeRolesFor(team){ return ALL_ROLE_KEYS.filter(k => team[ROLES[k].field]); }
+
+function scaleAvg(items, nCrit){
+  if(!items.length) return null;
+  const totalPts = items.reduce((sum,it)=>sum + it.scores.reduce((a,b)=>a+b,0), 0);
+  const avgPts = totalPts/items.length;
+  return (avgPts/(nCrit*4))*10;
+}
+
+function roleAverageScore(teamId, role){
+  const evs = EVALS.filter(e=>e.teamId===teamId && e.role===role);
+  return scaleAvg(evs, ROLES[role].crit.length);
+}
+function individualAverage(team){
+  const roles = activeRolesFor(team);
+  const parts = roles.map(r=>roleAverageScore(team.id,r)).filter(v=>v!==null);
+  if(!parts.length) return null;
+  return parts.reduce((a,b)=>a+b,0)/parts.length;
+}
+function teamworkAverage(team){ return roleAverageScore(team.id, TEAM_ROLE_KEY); }
+function jdrTeamOverall(team){
+  const parts = [individualAverage(team), teamworkAverage(team)].filter(v=>v!==null);
+  if(!parts.length) return null;
+  return parts.reduce((a,b)=>a+b,0)/parts.length;
+}
+function jdrIndividual(team, slot){
+  const parts = [roleAverageScore(team.id, slot), teamworkAverage(team)].filter(v=>v!==null);
+  if(!parts.length) return null;
+  return parts.reduce((a,b)=>a+b,0)/parts.length;
+}
+
+function expoDocenteScore(teamId){ return scaleAvg(EXPO_DOCENTE.filter(x=>x.teamId===teamId), CRIT_EXPO_DOCENTE.length); }
+function expoPlenoScore(teamId){ return scaleAvg(EXPO_PLENO.filter(x=>x.teamId===teamId), CRIT_EXPO_PLENO.length); }
+function articuloScore(teamId){ return scaleAvg(ARTICULO.filter(x=>x.teamId===teamId), CRIT_ARTICULO.length); }
+function coevalScore(teamId, slot){ return scaleAvg(COEVAL.filter(x=>x.teamId===teamId && x.rateeSlot===slot), CRIT_COEVAL.length); }
+function autoevalScore(teamId, slot){ return scaleAvg(AUTOEVAL.filter(x=>x.teamId===teamId && x.selfSlot===slot), CRIT_COEVAL.length); }
+
+function hasAnyData(team, slot){
+  return expoDocenteScore(team.id)!==null || expoPlenoScore(team.id)!==null ||
+    coevalScore(team.id, slot)!==null || autoevalScore(team.id, slot)!==null ||
+    jdrIndividual(team, slot)!==null || articuloScore(team.id)!==null;
+}
+
+function weightedAvg(pairs){
+  // YA NO renormaliza: los componentes faltantes cuentan como 0, respetando
+  // los porcentajes acordados. Así, una nota nunca se ve "completa" (10/10)
+  // si solo una parte de los evaluadores ha calificado.
+  const total = pairs.reduce((s,p)=> s + p[0] * (p[1]!==null ? p[1] : 0), 0);
+  return total;
+}
+function faltantes(pairs){
+  return pairs.filter(p=>p[1]===null).map(p=>p[2]);
+}
+
+function notaExposicionIndividual(team, slot){
+  return weightedAvg([
+    [0.60, expoDocenteScore(team.id), 'Docente'],
+    [0.20, coevalScore(team.id, slot), 'Intragrupal'],
+    [0.10, expoPlenoScore(team.id), 'Pleno'],
+    [0.10, autoevalScore(team.id, slot), 'Autoevaluación'],
+  ]);
+}
+function notaExposicionFaltantes(team, slot){
+  return faltantes([
+    [0.60, expoDocenteScore(team.id), 'Docente'],
+    [0.20, coevalScore(team.id, slot), 'Intragrupal'],
+    [0.10, expoPlenoScore(team.id), 'Pleno'],
+    [0.10, autoevalScore(team.id, slot), 'Autoevaluación'],
+  ]);
+}
+function notaFinalIndividual(team, slot){
+  return weightedAvg([
+    [0.50, notaExposicionIndividual(team, slot), 'Exposición'],
+    [0.40, jdrIndividual(team, slot), 'Juego de Roles'],
+    [0.10, articuloScore(team.id), 'Artículo'],
+  ]);
+}
+function notaFinalFaltantes(team, slot){
+  const base = faltantes([
+    [0.50, notaExposicionIndividual(team, slot), 'Exposición'],
+    [0.40, jdrIndividual(team, slot), 'Juego de Roles'],
+    [0.10, articuloScore(team.id), 'Artículo'],
+  ]);
+  return base.concat(notaExposicionFaltantes(team, slot));
+}
+
+/* ---------------------------- SHELL ---------------------------- */
+function renderConfigBanner(){
+  const el = document.getElementById('configBanner');
+  if(!SCRIPT_URL || SCRIPT_URL.indexOf('https://')!==0){
+    el.innerHTML = `<div class="banner err">⚠ Falta configurar la conexión con Google Sheets (SCRIPT_URL).</div>`;
+  } else {
+    el.innerHTML = `<div class="banner">⚠ Los datos se guardan en tu Hoja de Cálculo de Google, compartida para todo el grupo. No se requiere cuenta de Claude.</div>`;
+  }
+}
+function renderStrip(){
+  const totalEquipos = TEAMS.length;
+  const totalEvals = EVALS.length + EXPO_DOCENTE.length + EXPO_PLENO.length + ARTICULO.length + COEVAL.length + AUTOEVAL.length;
+  const notas = [];
+  TEAMS.forEach(t=>{ activeRolesFor(t).forEach(slot=>{ if(hasAnyData(t, slot)) notas.push(notaFinalIndividual(t, slot)); }); });
+  const promedioGrupo = notas.length ? (notas.reduce((a,b)=>a+b,0)/notas.length).toFixed(2) : '—';
+  document.getElementById('statsStrip').innerHTML = `
+    <div class="cell"><div class="num">${totalEquipos}</div><div class="lbl">Equipos</div></div>
+    <div class="cell"><div class="num">${totalEvals}</div><div class="lbl">Evaluaciones</div></div>
+    <div class="cell"><div class="num">${promedioGrupo}</div><div class="lbl">Promedio grupo</div></div>
+  `;
+}
+function renderTabs(){ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===currentTab)); }
+function setTab(tab){ currentTab = tab; renderTabs(); render(); }
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click', ()=>setTab(b.dataset.tab)));
+document.getElementById('dateStamp').textContent = new Date().toLocaleDateString('es-MX',{year:'numeric',month:'long',day:'numeric'});
+
+/* ---------------------------- EQUIPOS ---------------------------- */
+function teacherToggleHtml(){
+  return `<div class="teacher-toggle ${evalState.asDocente?'active':''}" id="teacherToggle">
+      <span>${evalState.asDocente ? '🔓 Modo <b>Docente</b> activo.' : '🔒 ¿Eres el/la docente? Actívalo con tu contraseña.'}</span>
+      <button class="btn secondary" id="btnTeacherToggle" style="white-space:nowrap;">${evalState.asDocente?'Salir del modo docente':'Ingresar contraseña'}</button>
+    </div>`;
+}
+function bindTeacherToggle(onChange){
+  document.getElementById('btnTeacherToggle').addEventListener('click', ()=>{
+    if(evalState.asDocente){ evalState.asDocente = false; toast('Saliste del modo docente.'); onChange(); return; }
+    const pass = prompt('Contraseña de docente:');
+    if(pass === null) return;
+    if(pass === TEACHER_PASSWORD){ evalState.asDocente = true; toast('Modo docente activado.'); onChange(); }
+    else toast('Contraseña incorrecta.');
+  });
+}
+
+function renderEquipos(){
+  const panel = document.getElementById('panel');
+  const canEdit = evalState.asDocente;
+  panel.innerHTML = `
+    <h2 style="font-size:18px;margin-bottom:4px;">Equipos</h2>
+    <p style="font-size:12px;color:var(--ink-soft);margin-bottom:14px;">Solo el/la docente puede registrar y eliminar equipos.</p>
+    ${teacherToggleHtml()}
+    ${canEdit ? `
+    <div class="grid2">
+      <label class="field"><span class="lname">Nombre del equipo</span><input type="text" id="f_nombre" placeholder="Ej. Equipo 3 — Turno matutino"></label>
+      <label class="field"><span class="lname">Caso clínico asignado</span><input type="text" id="f_caso" placeholder="Ej. Cetoacidosis diabética en adulto joven"></label>
+    </div>
+    <div class="toggle-row"><input type="checkbox" id="chk_md"><label for="chk_md">Este equipo tiene <b>Médico</b></label></div>
+    <label class="field" id="wrap_md" style="display:none;"><span class="lname">Nombre del alumno(a) — Médico</span><input type="text" id="f_medico"></label>
+    <div class="toggle-row"><input type="checkbox" id="chk_en"><label for="chk_en">Este equipo tiene <b>Enfermera</b></label></div>
+    <label class="field" id="wrap_en" style="display:none;"><span class="lname">Nombre del alumno(a) — Enfermera</span><input type="text" id="f_enfermera"></label>
+    <div class="grid2">
+      <label class="field"><span class="lname">Quién interpreta al paciente</span><input type="text" id="f_paciente" placeholder="Nombre del alumno(a)"></label>
+      <label class="field"><span class="lname">Quién interpreta al familiar</span><input type="text" id="f_familiar" placeholder="Nombre del alumno(a)"></label>
+    </div>
+    <button class="btn" id="btnAddTeam">Guardar equipo</button>` : ''}
+    <div class="team-list" id="teamList"></div>
+  `;
+
+  bindTeacherToggle(renderEquipos);
+
+  if(canEdit){
+    const chkMd = document.getElementById('chk_md'), wrapMd = document.getElementById('wrap_md');
+    const chkEn = document.getElementById('chk_en'), wrapEn = document.getElementById('wrap_en');
+    chkMd.addEventListener('change', ()=>{ wrapMd.style.display = chkMd.checked?'block':'none'; });
+    chkEn.addEventListener('change', ()=>{ wrapEn.style.display = chkEn.checked?'block':'none'; });
+
+    document.getElementById('btnAddTeam').addEventListener('click', async ()=>{
+      const nombre = document.getElementById('f_nombre').value.trim();
+      const caso = document.getElementById('f_caso').value.trim();
+      const medico = chkMd.checked ? document.getElementById('f_medico').value.trim() : '';
+      const enfermera = chkEn.checked ? document.getElementById('f_enfermera').value.trim() : '';
+      const paciente = document.getElementById('f_paciente').value.trim();
+      const familiar = document.getElementById('f_familiar').value.trim();
+      if(!nombre || !caso || !paciente || !familiar){ toast('Completa nombre, caso, paciente y familiar.'); return; }
+      if(!medico && !enfermera){ toast('Activa Médico y/o Enfermera, y escribe su nombre.'); return; }
+      if((chkMd.checked && !medico) || (chkEn.checked && !enfermera)){ toast('Falta el nombre del médico o la enfermera que marcaste.'); return; }
+      const btn = document.getElementById('btnAddTeam');
+      btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Guardando...';
+      const team = { id: 't_'+Date.now()+'_'+Math.random().toString(36).slice(2,7), nombre, caso,
+        medico_nombre: medico, enfermera_nombre: enfermera, paciente_nombre: paciente, familiar_nombre: familiar, created: Date.now() };
+      try{
+        await apiPost({action:'addTeam', team});
+        TEAMS.push(team); toast('Equipo guardado.'); render();
+      }catch(e){ toast('No se pudo guardar: ' + e.message); btn.disabled = false; btn.textContent = 'Guardar equipo'; }
+    });
+  }
+
+  const list = document.getElementById('teamList');
+  if(!TEAMS.length){ list.innerHTML = `<div class="empty"><h3>Sin equipos todavía</h3>${canEdit?'Registra el primer equipo para comenzar.':'El/la docente aún no ha registrado equipos.'}</div>`; return; }
+  list.innerHTML = TEAMS.map(t=>`
+    <div class="team-card">
+      <div>
+        <h3>${esc(t.nombre)}</h3>
+        <div class="case">${esc(t.caso)}</div>
+        <div class="role-tags">
+          ${t.medico_nombre?`<span class="role-tag md">Médico: ${esc(t.medico_nombre)}</span>`:''}
+          ${t.enfermera_nombre?`<span class="role-tag en">Enfermera: ${esc(t.enfermera_nombre)}</span>`:''}
+          <span class="role-tag pt">Paciente: ${esc(t.paciente_nombre)}</span>
+          <span class="role-tag fm">Familiar: ${esc(t.familiar_nombre)}</span>
+        </div>
+      </div>
+      ${canEdit ? `<button class="btn danger" data-del="${t.id}">Eliminar</button>` : ''}
+    </div>
+  `).join('');
+  if(canEdit) list.querySelectorAll('[data-del]').forEach(b=>{
+    b.addEventListener('click', async ()=>{
+      if(!confirm('¿Eliminar este equipo y todas sus evaluaciones (Exposición, Juego de Roles y Artículo)?')) return;
+      b.disabled = true; b.innerHTML = '<span class="spinner"></span>';
+      const id = b.dataset.del;
+      try{
+        await apiPost({action:'deleteTeam', teamId:id});
+        TEAMS = TEAMS.filter(t=>t.id!==id);
+        EVALS = EVALS.filter(e=>e.teamId!==id);
+        EXPO_DOCENTE = EXPO_DOCENTE.filter(e=>e.teamId!==id);
+        EXPO_PLENO = EXPO_PLENO.filter(e=>e.teamId!==id);
+        ARTICULO = ARTICULO.filter(e=>e.teamId!==id);
+        COEVAL = COEVAL.filter(e=>e.teamId!==id);
+        AUTOEVAL = AUTOEVAL.filter(e=>e.teamId!==id);
+        toast('Equipo eliminado.'); render();
+      }catch(e){ toast('No se pudo eliminar: ' + e.message); b.disabled=false; }
+    });
+  });
+}
+
+/* ---------------------------- EVALUAR ---------------------------- */
+function renderEvaluar(){
+  const panel = document.getElementById('panel');
+  if(!TEAMS.length){ panel.innerHTML = `<div class="empty"><h3>No hay equipos registrados</h3>El/la docente debe registrar equipos primero, en la pestaña Equipos.</div>`; return; }
+
+  panel.innerHTML = `
+    <h2 style="font-size:18px;margin-bottom:4px;">Nueva evaluación</h2>
+    <p style="font-size:12px;color:var(--ink-soft);margin-bottom:14px;">Las coevaluaciones y autoevaluaciones son anónimas — no se guarda tu nombre.</p>
+    ${teacherToggleHtml()}
+    <div class="grid2">
+      <label class="field"><span class="lname">Equipo a evaluar</span><select id="ev_team"></select></label>
+    </div>
+    <div id="personaHost"></div>
+    <div class="type-picker" id="typePicker"></div>
+    <div id="evalBody"></div>
+  `;
+
+  bindTeacherToggle(()=>{ evalState.role=null; evalState.rateeSlot=null; evalState.selfSlot=null; evalState.scores={}; renderEvaluar(); });
+
+  const sel = document.getElementById('ev_team');
+  sel.innerHTML = TEAMS.map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join('');
+  if(evalState.teamId && TEAMS.find(t=>t.id===evalState.teamId)) sel.value = evalState.teamId;
+  else evalState.teamId = TEAMS[0].id;
+  sel.addEventListener('change', ()=>{ evalState.teamId = sel.value; evalState.role=null; evalState.rateeSlot=null; evalState.selfSlot=null; evalState.scores={}; renderPersonaPicker(); });
+
+  renderPersonaPicker();
+}
+
+function renderPersonaPicker(){
+  const host = document.getElementById('personaHost');
+  if(evalState.asDocente){ host.innerHTML=''; renderTypePicker(); return; }
+  host.innerHTML = `
+    <label class="field"><span class="lname">¿Cuál es tu situación?</span></label>
+    <div class="persona-picker" id="personaPicker">
+      <button class="persona-opt ${evalState.personaTipo==='expositor'?'selected':''}" data-p="expositor">
+        <div class="pname">Soy expositor(a) de este equipo</div>
+        <div class="pdesc">Autoevaluación y coevaluación de tus compañeros.</div>
+      </button>
+      <button class="persona-opt ${evalState.personaTipo==='auditorio'?'selected':''}" data-p="auditorio">
+        <div class="pname">Soy del auditorio</div>
+        <div class="pdesc">Calificas la exposición y el juego de roles de este equipo.</div>
+      </button>
+    </div>
+  `;
+  host.querySelectorAll('[data-p]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      evalState.personaTipo = b.dataset.p; evalState.evalType = b.dataset.p==='expositor' ? 'coeval' : 'jdr';
+      evalState.role=null; evalState.rateeSlot=null; evalState.selfSlot=null; evalState.scores={};
+      renderPersonaPicker();
+    });
+  });
+  renderTypePicker();
+}
+
+function renderTypePicker(){
+  const host = document.getElementById('typePicker');
+  let visible;
+  if(evalState.asDocente){
+    visible = EVAL_TYPES.filter(et=>['jdr','expo_docente','articulo'].includes(et.key));
+  } else if(evalState.personaTipo === 'expositor'){
+    visible = EVAL_TYPES.filter(et=>['coeval','autoeval'].includes(et.key));
+  } else if(evalState.personaTipo === 'auditorio'){
+    visible = EVAL_TYPES.filter(et=>['jdr','expo_pleno'].includes(et.key));
+  } else {
+    host.innerHTML = '';
+    document.getElementById('evalBody').innerHTML = '';
+    return;
+  }
+  host.innerHTML = visible.map(et=>{
+    const sel = evalState.evalType===et.key;
+    return `<button class="type-opt ${sel?'selected':''}" data-type="${et.key}">${et.label}</button>`;
+  }).join('');
+  host.querySelectorAll('[data-type]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      evalState.evalType = b.dataset.type; evalState.role=null; evalState.rateeSlot=null; evalState.selfSlot=null; evalState.scores={}; evalState.obs='';
+      renderTypePicker(); renderEvalBody();
+    });
+  });
+  renderEvalBody();
+}
+
+function renderEvalBody(){
+  const host = document.getElementById('evalBody');
+  const team = TEAMS.find(t=>t.id===evalState.teamId);
+  const type = evalState.evalType;
+
+  if(type === 'jdr'){
+    const active = activeRolesFor(team).concat([TEAM_ROLE_KEY]);
+    host.innerHTML = `<div class="role-picker" id="rolePicker"></div><div id="critHost"></div>`;
+    const rp = document.getElementById('rolePicker');
+    rp.innerHTML = active.map(k=>{
+      const r = ROLES[k]; const sel = evalState.role===k;
+      const who = r.field ? esc(team[r.field]) : 'Equipo completo';
+      return `<button class="role-opt ${sel?'selected '+r.color:''}" data-role="${k}"><div class="rname">${r.label}</div><div class="rwho">${who}</div></button>`;
+    }).join('');
+    rp.querySelectorAll('[data-role]').forEach(b=>{
+      b.addEventListener('click', ()=>{ evalState.role = b.dataset.role; evalState.scores={}; renderEvalBody(); });
+    });
+    if(evalState.role) renderCriteriaGeneric(ROLES[evalState.role].crit, 'JdR');
+    return;
+  }
+
+  if(type === 'expo_pleno'){
+    host.innerHTML = `<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px;">Calificando la exposición de <b>${esc(team.nombre)}</b>. Aporta el 10% de Exposición.</p><div id="critHost"></div>`;
+    renderCriteriaGeneric(CRIT_EXPO_PLENO, 'ExpoPleno');
+    return;
+  }
+
+  if(type === 'expo_docente'){
+    host.innerHTML = `<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px;">Calificando la exposición de <b>${esc(team.nombre)}</b>. Aporta el 60% docente de Exposición.</p><div id="critHost"></div>`;
+    renderCriteriaGeneric(CRIT_EXPO_DOCENTE, 'ExpoDocente');
+    return;
+  }
+
+  if(type === 'articulo'){
+    host.innerHTML = `<p style="font-size:12px;color:var(--ink-soft);margin:0 0 10px;">Calificando el artículo científico de <b>${esc(team.nombre)}</b>.</p><div id="critHost"></div>`;
+    renderCriteriaGeneric(CRIT_ARTICULO, 'Articulo');
+    return;
+  }
+
+  if(type === 'coeval' || type === 'autoeval'){
+    const active = activeRolesFor(team);
+    const isAuto = type === 'autoeval';
+    const label = isAuto ? '¿Cuál eres tú?' : '¿A quién calificas?';
+    host.innerHTML = `<label class="field"><span class="lname">${label}</span><select id="slotSel"></select></label><div id="critHost"></div>`;
+    const sSel = document.getElementById('slotSel');
+    sSel.innerHTML = active.map(k=>`<option value="${k}">${ROLES[k].label} — ${esc(team[ROLES[k].field])}</option>`).join('');
+    const current = isAuto ? evalState.selfSlot : evalState.rateeSlot;
+    if(current && active.includes(current)) sSel.value = current;
+    else { if(isAuto) evalState.selfSlot = active[0]; else evalState.rateeSlot = active[0]; }
+    sSel.addEventListener('change', ()=>{ if(isAuto) evalState.selfSlot = sSel.value; else evalState.rateeSlot = sSel.value; evalState.scores={}; renderCriteriaGeneric(CRIT_COEVAL, isAuto?'Autoeval':'Coeval'); });
+    renderCriteriaGeneric(CRIT_COEVAL, isAuto?'Autoeval':'Coeval');
+    return;
+  }
+}
+
+const FEEDBACK_CHIPS = [
+  "Buen dominio del tema, se nota preparación.",
+  "Excelente trabajo en equipo y coordinación.",
+  "Comunicación clara y segura.",
+  "Buen manejo del caso clínico en general.",
+  "Reforzar el dominio teórico antes de la próxima sesión.",
+  "Mejorar la puntualidad y asistencia a los ensayos.",
+  "Cuidar el uso de terminología técnica.",
+  "Participación pasiva; se sugiere mayor iniciativa.",
+];
+
+function renderCriteriaGeneric(critArr, kind){
+  const host = document.getElementById('critHost');
+  const showObs = true;
+  host.innerHTML = critArr.map((c,i)=>`
+    <div class="criterion">
+      <div class="chead"><span class="cnum">CRITERIO ${i+1}</span><span class="ctitle">${esc(c.t)}</span></div>
+      <div class="levels">
+        ${c.d.map((desc,j)=>{
+          const pts = 4-j; const selected = evalState.scores[i]===pts;
+          return `<button class="level-btn p${pts} ${selected?'selected':''}" data-crit="${i}" data-pts="${pts}"><div class="lpts">${pts} PTS</div><div class="ldesc">${esc(desc)}</div></button>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('') + (showObs ? `
+    <div class="foot-bar">
+      <label class="field" style="flex:1;min-width:220px;margin:0;">
+        <span class="lname">Observaciones (opcional)</span>
+        <div class="chip-row">${FEEDBACK_CHIPS.map((f,i)=>`<button type="button" class="chip" data-chip="${i}">+ ${esc(f)}</button>`).join('')}</div>
+        <textarea id="ev_obs" placeholder="Comentarios...">${esc(evalState.obs)}</textarea>
+      </label>
+    </div>`
+ : '') + `
+    <div class="foot-bar">
+      <div class="subtotal">Subtotal: <b>${subtotalLabel(critArr)}</b></div>
+      <button class="btn" id="btnSubmitEval">Registrar evaluación</button>
+    </div>
+  `;
+  host.querySelectorAll('.level-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{ evalState.scores[b.dataset.crit] = Number(b.dataset.pts); renderCriteriaGeneric(critArr, kind); });
+  });
+  const obsEl = document.getElementById('ev_obs');
+  if(obsEl) obsEl.addEventListener('input', e=>{ evalState.obs = e.target.value; });
+  host.querySelectorAll('[data-chip]').forEach(c=>{
+    c.addEventListener('click', ()=>{
+      const phrase = FEEDBACK_CHIPS[Number(c.dataset.chip)];
+      evalState.obs = evalState.obs ? (evalState.obs.trim() + '\n' + phrase) : phrase;
+      const ta = document.getElementById('ev_obs');
+      if(ta) ta.value = evalState.obs;
+    });
+  });
+  document.getElementById('btnSubmitEval').addEventListener('click', ()=>submitGeneric(critArr, kind));
+}
+
+function subtotalLabel(critArr){
+  const keys = Object.keys(evalState.scores);
+  if(keys.length < critArr.length) return `${keys.length}/${critArr.length} criterios calificados`;
+  const total = Object.values(evalState.scores).reduce((a,b)=>a+b,0);
+  const max = critArr.length*4;
+  return `${total}/${max} pts  ·  ${((total/max)*10).toFixed(1)}/10`;
+}
+
+async function submitGeneric(critArr, kind){
+  if(Object.keys(evalState.scores).length < critArr.length){ toast('Califica todos los criterios antes de registrar.'); return; }
+  const btn = document.getElementById('btnSubmitEval');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Guardando...';
+  const scoresArr = critArr.map((_,i)=>evalState.scores[i]);
+  const id = 'x_'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+  try{
+    if(kind==='JdR'){
+      const ev = { id, teamId: evalState.teamId, role: evalState.role, evaluador: evalState.asDocente?'Docente':'Anónimo', scores: scoresArr, obs: evalState.obs.trim(), ts: Date.now() };
+      await apiPost({action:'addEval', ev}); EVALS.push(ev);
+    } else if(kind==='ExpoPleno'){
+      const item = { id, teamId: evalState.teamId, scores: scoresArr, obs: evalState.obs.trim(), ts: Date.now() };
+      await apiPost({action:'addExpoPleno', item}); EXPO_PLENO.push(item);
+    } else if(kind==='ExpoDocente'){
+      const item = { id, teamId: evalState.teamId, scores: scoresArr, obs: evalState.obs.trim(), ts: Date.now() };
+      await apiPost({action:'addExpoDocente', item}); EXPO_DOCENTE.push(item);
+    } else if(kind==='Articulo'){
+      const item = { id, teamId: evalState.teamId, scores: scoresArr, obs: evalState.obs.trim(), ts: Date.now() };
+      await apiPost({action:'addArticulo', item}); ARTICULO.push(item);
+    } else if(kind==='Coeval'){
+      const item = { id, teamId: evalState.teamId, rateeSlot: evalState.rateeSlot, scores: scoresArr, obs: evalState.obs.trim(), ts: Date.now() };
+      await apiPost({action:'addCoeval', item}); COEVAL.push(item);
+    } else if(kind==='Autoeval'){
+      const item = { id, teamId: evalState.teamId, selfSlot: evalState.selfSlot, scores: scoresArr, obs: evalState.obs.trim(), ts: Date.now() };
+      await apiPost({action:'addAutoeval', item}); AUTOEVAL.push(item);
+    }
+    toast('Evaluación registrada. ¡Gracias!');
+    evalState.scores = {}; evalState.obs = '';
+    render();
+  }catch(e){ toast('No se pudo guardar: ' + e.message); btn.disabled = false; btn.textContent = 'Registrar evaluación'; }
+}
+
+/* ---------------------------- RESULTADOS ---------------------------- */
+function renderResultados(){
+  const panel = document.getElementById('panel');
+  if(!TEAMS.length){ panel.innerHTML = `<div class="empty"><h3>Aún no hay resultados</h3>Registra equipos y evaluaciones para ver el tablero.</div>`; return; }
+  panel.innerHTML = `<h2 style="font-size:18px;margin-bottom:14px;">Tablero de resultados</h2><div id="resList"></div>`;
+  const list = document.getElementById('resList');
+  list.innerHTML = TEAMS.map(t=>{
+    const active = activeRolesFor(t);
+    const isOpen = openResult===t.id;
+    const dScore = expoDocenteScore(t.id), pScore = expoPlenoScore(t.id), aScore = articuloScore(t.id), jdrTeam = jdrTeamOverall(t);
+    const notas = active.map(s=>({slot:s, hasData: hasAnyData(t,s), nota:notaFinalIndividual(t,s), faltan: notaFinalFaltantes(t,s)}));
+    const conDatos = notas.filter(n=>n.hasData);
+    const teamAvg = conDatos.length ? conDatos.reduce((s,n)=>s+n.nota,0)/conDatos.length : null;
+    const nivel = teamAvg!==null ? nivelDe(teamAvg) : null;
+    return `
+      <div class="result-card">
+        <div class="result-top" data-open="${t.id}">
+          <div><h3 style="font-size:15px;">${esc(t.nombre)}</h3><div style="font-size:11.5px;color:var(--ink-soft);">${esc(t.caso)}</div></div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="mono" style="font-size:18px;font-weight:600;">${teamAvg!==null?teamAvg.toFixed(1):'—'}<span style="font-size:10px;color:var(--ink-soft);">/10 prom.</span></div>
+            <div class="grade-pill ${nivel?nivel.cls:'grade-sin'}">${nivel?('Nivel '+nivel.n):'Sin datos'}</div>
+          </div>
+        </div>
+        <div class="bars" style="padding-top:2px;">
+          <div class="bar-block"><div class="blabel"><span>Exposición Docente</span><span>${dScore!==null?dScore.toFixed(1):'—'}</span></div><div class="bar-track"><div class="bar-fill" style="width:${dScore!==null?dScore*10:0}%;background:var(--exp);"></div></div></div>
+          <div class="bar-block"><div class="blabel"><span>Exposición Pleno</span><span>${pScore!==null?pScore.toFixed(1):'—'}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pScore!==null?pScore*10:0}%;background:var(--exp);"></div></div></div>
+          <div class="bar-block"><div class="blabel"><span>Juego de Roles</span><span>${jdrTeam!==null?jdrTeam.toFixed(1):'—'}</span></div><div class="bar-track"><div class="bar-fill" style="width:${jdrTeam!==null?jdrTeam*10:0}%;background:var(--eq);"></div></div></div>
+          <div class="bar-block"><div class="blabel"><span>Artículo</span><span>${aScore!==null?aScore.toFixed(1):'—'}</span></div><div class="bar-track"><div class="bar-fill" style="width:${aScore!==null?aScore*10:0}%;background:var(--art);"></div></div></div>
+        </div>
+        <div class="obs-panel ${isOpen?'open':''}">
+          <p style="font-size:12px;color:var(--ink-soft);margin:0 0 8px;">Nota final por integrante (Exposición 50% + Juego de Roles 40% + Artículo 10%). Una nota baja puede significar bajo desempeño o simplemente que faltan evaluadores por calificar — revisa la etiqueta.</p>
+          ${notas.map(n=>{
+            const r = ROLES[n.slot]; const nv = (n.hasData) ? nivelDe(n.nota) : null;
+            return `<div class="student-row">
+              <span style="font-size:13px;"><span class="role-tag ${r.color}" style="margin-right:6px;">${r.label}</span>${esc(t[r.field])}</span>
+              <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+                ${n.hasData ? (n.faltan.length ? `<span class="incomplete-badge">Falta: ${n.faltan.join(', ')}</span>` : `<span class="complete-badge">Completo</span>`) : ''}
+                <span class="mono" style="font-size:14px;font-weight:600;">${n.hasData?n.nota.toFixed(1):'—'}</span>
+                <span class="grade-pill ${nv?nv.cls:'grade-sin'}" style="font-size:11px;padding:3px 9px;">${nv?('Nivel '+nv.n):'Sin datos'}</span>
+              </span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+  list.querySelectorAll('[data-open]').forEach(el=>{
+    el.addEventListener('click', ()=>{ const id = el.dataset.open; openResult = openResult===id?null:id; renderResultados(); });
+  });
+}
+
+/* ---------------------------- MI CALIFICACIÓN ---------------------------- */
+function renderMiCalificacion(){
+  const panel = document.getElementById('panel');
+  if(!TEAMS.length){ panel.innerHTML = `<div class="empty"><h3>Aún no hay equipos</h3>Cuando tu equipo esté registrado, aquí verás tu calificación.</div>`; return; }
+  panel.innerHTML = `
+    <h2 style="font-size:18px;margin-bottom:4px;">Mi calificación</h2>
+    <p style="font-size:12px;color:var(--ink-soft);margin-bottom:14px;">Elige tu equipo y tu rol para ver tu nota final y su desglose completo.</p>
+    <div class="grid2">
+      <label class="field"><span class="lname">Mi equipo</span><select id="mc_team"></select></label>
+      <label class="field"><span class="lname">Mi rol</span><select id="mc_slot"></select></label>
+    </div>
+    <div id="mcResult"></div>
+  `;
+  const teamSel = document.getElementById('mc_team');
+  teamSel.innerHTML = TEAMS.map(t=>`<option value="${t.id}">${esc(t.nombre)}</option>`).join('');
+  if(micalState.teamId && TEAMS.find(t=>t.id===micalState.teamId)) teamSel.value = micalState.teamId;
+  else micalState.teamId = TEAMS[0].id;
+
+  function refreshSlots(){
+    const team = TEAMS.find(t=>t.id===micalState.teamId);
+    const active = activeRolesFor(team);
+    const slotSel = document.getElementById('mc_slot');
+    slotSel.innerHTML = active.map(k=>`<option value="${k}">${ROLES[k].label} — ${esc(team[ROLES[k].field])}</option>`).join('');
+    if(micalState.slot && active.includes(micalState.slot)) slotSel.value = micalState.slot;
+    else micalState.slot = active[0];
+    renderMcResult();
+  }
+  teamSel.addEventListener('change', ()=>{ micalState.teamId = teamSel.value; micalState.slot=null; refreshSlots(); });
+  refreshSlots();
+  document.getElementById('mc_slot').addEventListener('change', (e)=>{ micalState.slot = e.target.value; renderMcResult(); });
+}
+
+function renderMcResult(){
+  const host = document.getElementById('mcResult');
+  const team = TEAMS.find(t=>t.id===micalState.teamId);
+  const slot = micalState.slot;
+  if(!team || !slot){ host.innerHTML=''; return; }
+  const r = ROLES[slot];
+
+  const dScore = expoDocenteScore(team.id), pScore = expoPlenoScore(team.id);
+  const coScore = coevalScore(team.id, slot), auScore = autoevalScore(team.id, slot);
+  const notaExp = notaExposicionIndividual(team, slot);
+  const notaJdr = jdrIndividual(team, slot);
+  const notaArt = articuloScore(team.id);
+  const anyData = hasAnyData(team, slot);
+  const notaFinal = notaFinalIndividual(team, slot);
+  const faltan = notaFinalFaltantes(team, slot);
+  const nivel = anyData ? nivelDe(notaFinal) : null;
+
+  host.innerHTML = `
+    <div style="border:1px solid var(--line);border-radius:12px;padding:18px;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px;flex-wrap:wrap;gap:8px;">
+        <p style="font-weight:600;font-size:16px;margin:0;"><span class="role-tag ${r.color}" style="margin-right:8px;">${r.label}</span>${esc(team[r.field])}</p>
+        <p style="font-size:26px;font-weight:600;margin:0;">${anyData?notaFinal.toFixed(1):'—'}<span style="font-size:13px;color:var(--ink-soft);">/10</span></p>
+      </div>
+      <p style="font-size:12px;color:var(--ink-soft);margin:0 0 8px;">${nivel? esc(nivel.cual)+' — '+esc(nivel.dict) : 'Aún no hay evaluaciones registradas para calcular tu nota.'}</p>
+      ${anyData && faltan.length ? `<div style="margin-bottom:14px;"><span class="incomplete-badge">Evaluación incompleta — falta: ${faltan.join(', ')}</span></div>` : ''}
+      ${anyData && !faltan.length ? `<div style="margin-bottom:14px;"><span class="complete-badge">Todos los evaluadores ya calificaron</span></div>` : ''}
+
+      <div class="comp-card">
+        <div class="comp-head"><span class="cname">Exposición · 50%</span><span class="cval">${notaExp!==null?notaExp.toFixed(1):'—'}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${notaExp!==null?notaExp*10:0}%;background:var(--exp);"></div></div>
+        <div class="subline"><span>Docente (60%)</span><span>${dScore!==null?dScore.toFixed(1):'—'}</span></div>
+        <div class="subline"><span>Intragrupal — tus compañeros (20%)</span><span>${coScore!==null?coScore.toFixed(1):'—'}</span></div>
+        <div class="subline"><span>Pleno / auditorio (10%)</span><span>${pScore!==null?pScore.toFixed(1):'—'}</span></div>
+        <div class="subline"><span>Autoevaluación (10%)</span><span>${auScore!==null?auScore.toFixed(1):'—'}</span></div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><span class="cname">Juego de Roles · 40%</span><span class="cval">${notaJdr!==null?notaJdr.toFixed(1):'—'}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${notaJdr!==null?notaJdr*10:0}%;background:var(--eq);"></div></div>
+        <div class="subline"><span>Tu desempeño individual (${r.label})</span><span>${roleAverageScore(team.id,slot)!==null?roleAverageScore(team.id,slot).toFixed(1):'—'}</span></div>
+        <div class="subline"><span>Trabajo en equipo (compartido)</span><span>${teamworkAverage(team)!==null?teamworkAverage(team).toFixed(1):'—'}</span></div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-head"><span class="cname">Artículo Científico · 10%</span><span class="cval">${notaArt!==null?notaArt.toFixed(1):'—'}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${notaArt!==null?notaArt*10:0}%;background:var(--art);"></div></div>
+        <div class="subline"><span>Evaluado por el docente, a nivel de equipo</span><span></span></div>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------------------- UTIL & MAIN ---------------------------- */
+function esc(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function render(){
+  renderConfigBanner(); renderStrip(); renderTabs();
+  if(currentTab==='equipos') renderEquipos();
+  else if(currentTab==='evaluar') renderEvaluar();
+  else if(currentTab==='resultados') renderResultados();
+  else renderMiCalificacion();
+}
+
+(async function init(){
+  document.getElementById('panel').innerHTML = `<div class="empty"><span class="spinner" style="border-color:rgba(28,43,44,.25);border-top-color:var(--teal);"></span><h3 style="margin-top:14px;">Cargando expediente…</h3></div>`;
+  renderConfigBanner();
+  setTab('equipos');
+  try{ await loadAll(); render(); }
+  catch(e){ document.getElementById('panel').innerHTML = `<div class="empty"><h3>No se pudo conectar</h3>${esc(e.message)}<br><br>Revisa la URL de Apps Script y que la implementación tenga acceso "Cualquier usuario".</div>`; }
+})();
+</script>
+</body>
+</html>
